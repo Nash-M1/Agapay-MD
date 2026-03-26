@@ -1,0 +1,49 @@
+<div class="page-header">
+  <h1>🏥 Clinic Locator</h1>
+  <p>Find barangay health centers and RHUs near you in Pampanga.</p>
+</div>
+
+<div class="filters">
+  <input
+    type="text"
+    placeholder="Search by name or barangay..."
+    [(ngModel)]="searchText"
+    (input)="applyFilters()"
+    class="search-input"
+  />
+  <select [(ngModel)]="selectedCity" (change)="applyFilters()" class="filter-select">
+    <option value="">All Cities</option>
+    @for (city of cities; track city) {
+      <option [value]="city">{{ city }}</option>
+    }
+  </select>
+  <select [(ngModel)]="selectedType" (change)="applyFilters()" class="filter-select">
+    <option value="">All Types</option>
+    @for (type of types; track type) {
+      <option [value]="type">{{ type }}</option>
+    }
+  </select>
+  <button (click)="clearFilters()" class="clear-btn">Clear</button>
+</div>
+
+<div class="results-count">Showing {{ filtered.length }} clinic(s)</div>
+
+<div class="clinic-grid">
+  @for (clinic of filtered; track clinic.id) {
+    <div class="clinic-card">
+      <div class="clinic-type">{{ clinic.type }}</div>
+      <h3>{{ clinic.name }}</h3>
+      <p class="clinic-location">📍 Brgy. {{ clinic.barangay }}, {{ clinic.city }}</p>
+      <p class="clinic-hours">🕐 {{ clinic.hours }}</p>
+      <p class="clinic-phone">📞 {{ clinic.phone }}</p>
+      <div class="services">
+        @for (service of clinic.services; track service) {
+          <span class="service-tag">{{ service }}</span>
+        }
+      </div>
+    </div>
+  }
+  @empty {
+    <div class="no-results">No clinics found. Try adjusting your filters.</div>
+  }
+</div>

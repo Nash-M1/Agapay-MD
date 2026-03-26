@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "Angeles City Health Center",
+    "barangay": "Poblacion",
+    "city": "Angeles City",
+    "type": "City Health Center",
+    "hours": "Mon-Fri 8AM-5PM",
+    "phone": "(045) 322-1234",
+    "services": ["General Checkup", "Vaccination", "Prenatal Care"]
+  },
+  {
+    "id": 2,
+    "name": "Barangay Sto. Rosario RHU",
+    "barangay": "Sto. Rosario",
+    "city": "Angeles City",
+    "type": "Rural Health Unit",
+    "hours": "Mon-Sat 8AM-4PM",
+    "phone": "(045) 322-5678",
+    "services": ["Family Planning", "TB DOTS", "General Checkup"]
+  },
+  {
+    "id": 3,
+    "name": "Balibago Health Station",
+    "barangay": "Balibago",
+    "city": "Angeles City",
+    "type": "Health Station",
+    "hours": "Mon-Fri 8AM-3PM",
+    "phone": "(045) 322-9101",
+    "services": ["Vaccination", "Blood Pressure Check"]
+  },
+  {
+    "id": 4,
+    "name": "Mabalacat City RHU",
+    "barangay": "Poblacion",
+    "city": "Mabalacat",
+    "type": "Rural Health Unit",
+    "hours": "Mon-Fri 8AM-5PM",
+    "phone": "(045) 331-1122",
+    "services": ["General Checkup", "Prenatal Care", "Dental"]
+  },
+  {
+    "id": 5,
+    "name": "San Fernando Health Center",
+    "barangay": "Dolores",
+    "city": "San Fernando",
+    "type": "City Health Center",
+    "hours": "Mon-Sat 7AM-5PM",
+    "phone": "(045) 961-3344",
+    "services": ["General Checkup", "Vaccination", "TB DOTS", "Dental"]
+  },
+  {
+    "id": 6,
+    "name": "Brgy. Cutcut Health Post",
+    "barangay": "Cutcut",
+    "city": "Angeles City",
+    "type": "Health Station",
+    "hours": "Mon-Fri 8AM-12PM",
+    "phone": "(045) 322-7755",
+    "services": ["Blood Pressure Check", "Vaccination"]
+  }
+]

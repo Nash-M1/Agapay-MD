@@ -1,0 +1,118 @@
+<div class="page-header">
+  <h1>📅 Book an Appointment</h1>
+  <p>Schedule a visit with your local barangay health worker or RHU.</p>
+</div>
+
+@if (!confirmed) {
+  <div class="form-card">
+    <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name <span class="required">*</span></label>
+          <input type="text" formControlName="fullName" placeholder="e.g. Juan dela Cruz" />
+          @if (submitted && f['fullName'].errors) {
+            <span class="error">
+              @if (f['fullName'].errors['required']) { Full name is required. }
+              @if (f['fullName'].errors['minlength']) { Must be at least 3 characters. }
+            </span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Age <span class="required">*</span></label>
+          <input type="number" formControlName="age" placeholder="e.g. 32" />
+          @if (submitted && f['age'].errors) {
+            <span class="error">Please enter a valid age.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Contact Number <span class="required">*</span></label>
+        <input type="text" formControlName="contact" placeholder="e.g. 09123456789" />
+        @if (submitted && f['contact'].errors) {
+          <span class="error">Enter a valid 11-digit Philippine mobile number.</span>
+        }
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Select Clinic <span class="required">*</span></label>
+          <select formControlName="clinic">
+            <option value="">-- Choose a clinic --</option>
+            @for (clinic of clinics; track clinic) {
+              <option [value]="clinic">{{ clinic }}</option>
+            }
+          </select>
+          @if (submitted && f['clinic'].errors) {
+            <span class="error">Please select a clinic.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Service Needed <span class="required">*</span></label>
+          <select formControlName="service">
+            <option value="">-- Choose a service --</option>
+            @for (service of services; track service) {
+              <option [value]="service">{{ service }}</option>
+            }
+          </select>
+          @if (submitted && f['service'].errors) {
+            <span class="error">Please select a service.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Preferred Date <span class="required">*</span></label>
+        <input type="date" formControlName="date" [min]="getTodayDate()" />
+        @if (submitted && f['date'].errors) {
+          <span class="error">Please select a date.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Additional Notes <span class="optional">(optional)</span></label>
+        <textarea formControlName="notes" rows="3" placeholder="Describe your concern briefly..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Confirm Appointment</button>
+
+    </form>
+  </div>
+}
+
+@if (confirmed) {
+  <div class="success-card">
+    <div class="success-icon">✅</div>
+    <h2>Appointment Booked!</h2>
+    <p>Your appointment has been successfully submitted.</p>
+
+    <div class="summary">
+      <div class="summary-row">
+        <span class="summary-label">Name</span>
+        <span class="summary-value">{{ appointmentForm.value.fullName }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Clinic</span>
+        <span class="summary-value">{{ appointmentForm.value.clinic }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Service</span>
+        <span class="summary-value">{{ appointmentForm.value.service }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Date</span>
+        <span class="summary-value">{{ appointmentForm.value.date | date:'MMMM d, y' }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Contact</span>
+        <span class="summary-value">{{ appointmentForm.value.contact }}</span>
+      </div>
+    </div>
+
+    <p class="note">Please arrive 15 minutes before your scheduled time and bring a valid ID.</p>
+    <button class="another-btn" (click)="bookAnother()">Book Another</button>
+  </div>
+}

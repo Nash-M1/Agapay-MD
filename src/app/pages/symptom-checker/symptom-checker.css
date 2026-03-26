@@ -1,0 +1,183 @@
+.page-header {
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a6b3c;
+  margin-bottom: 6px;
+}
+
+.page-header p {
+  color: #666;
+  font-size: 14px;
+}
+
+.disclaimer {
+  color: #b97a00 !important;
+  font-size: 13px !important;
+  margin-top: 6px;
+}
+
+.checker-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 36px;
+  max-width: 620px;
+  margin: 0 auto;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.progress-bar-wrap {
+  background: #e0e0e0;
+  border-radius: 10px;
+  height: 6px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: #1a6b3c;
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.step-label {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.checker-card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.option-btn {
+  padding: 14px 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  background: white;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #333;
+}
+
+.option-btn:hover {
+  border-color: #1a6b3c;
+  background: #f0f7f3;
+  color: #1a6b3c;
+}
+
+.option-btn.selected {
+  border-color: #1a6b3c;
+  background: #e8f5ee;
+  color: #1a6b3c;
+  font-weight: 600;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.back-btn:hover {
+  color: #333;
+}
+
+.result-card {
+  background: white;
+  border: 2px solid;
+  border-radius: 16px;
+  padding: 40px;
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.result-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.result-card h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.result-message {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.result-action {
+  border: 1px solid;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 28px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.result-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.restart-btn {
+  padding: 12px 24px;
+  border: 2px solid #1a6b3c;
+  border-radius: 8px;
+  background: white;
+  color: #1a6b3c;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.restart-btn:hover {
+  background: #1a6b3c;
+  color: white;
+}
+
+.find-clinic-btn {
+  padding: 12px 24px;
+  background: #1a6b3c;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.find-clinic-btn:hover {
+  background: #145530;
+}

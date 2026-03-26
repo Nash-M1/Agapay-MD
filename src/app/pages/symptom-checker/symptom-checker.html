@@ -1,0 +1,47 @@
+<div class="page-header">
+  <h1>🩺 Symptom Checker</h1>
+  <p>Answer 3 quick questions to get a health recommendation.</p>
+  <p class="disclaimer">⚠️ This is not a substitute for professional medical advice.</p>
+</div>
+
+@if (!result) {
+  <div class="checker-card">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" [style.width.%]="progress"></div>
+    </div>
+    <p class="step-label">Question {{ step + 1 }} of {{ questions.length }}</p>
+
+    <h2>{{ currentQuestion.text }}</h2>
+
+    <div class="options">
+      @for (option of currentQuestion.options; track option) {
+        <button
+          class="option-btn"
+          [class.selected]="answers[step] === option"
+          (click)="answerQuestion(option)">
+          {{ option }}
+        </button>
+      }
+    </div>
+
+    @if (step > 0) {
+      <button class="back-btn" (click)="goBack()">← Back</button>
+    }
+  </div>
+}
+
+@if (result) {
+  <div class="result-card" [style.border-color]="result.color">
+    <div class="result-icon">{{ result.icon }}</div>
+    <h2 [style.color]="result.color">{{ result.title }}</h2>
+    <p class="result-message">{{ result.message }}</p>
+    <div class="result-action" [style.background]="result.color + '18'" [style.border-color]="result.color">
+      <strong>Next step:</strong> {{ result.action }}
+    </div>
+
+    <div class="result-buttons">
+      <button class="restart-btn" (click)="restart()">Check Again</button>
+      <a routerLink="/clinics" class="find-clinic-btn">Find a Clinic →</a>
+    </div>
+  </div>
+}

@@ -1,0 +1,109 @@
+<div class="admin-header">
+  <div>
+    <h1>🛡️ BHW Admin Panel</h1>
+    <p>Welcome, BHW Admin. Manage community health data below.</p>
+  </div>
+  <button class="logout-btn" (click)="logout()">Logout</button>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn" [class.active]="activeTab === 'clinics'" (click)="setTab('clinics')">
+    🏥 Clinics
+  </button>
+  <button class="tab-btn" [class.active]="activeTab === 'appointments'" (click)="setTab('appointments')">
+    📅 Appointments
+  </button>
+  <button class="tab-btn" [class.active]="activeTab === 'announcements'" (click)="setTab('announcements')">
+    📢 Announcements
+  </button>
+</div>
+
+@if (activeTab === 'clinics') {
+  <div class="tab-content">
+    <h2>Registered Clinics <span class="count">{{ clinics.length }}</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Barangay</th>
+          <th>City</th>
+          <th>Type</th>
+          <th>Hours</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (clinic of clinics; track clinic.id) {
+          <tr>
+            <td>{{ clinic.name }}</td>
+            <td>{{ clinic.barangay }}</td>
+            <td>{{ clinic.city }}</td>
+            <td><span class="badge">{{ clinic.type }}</span></td>
+            <td>{{ clinic.hours }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+@if (activeTab === 'appointments') {
+  <div class="tab-content">
+    <h2>Appointment Requests</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Clinic</th>
+          <th>Service</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (appt of appointments; track appt.id) {
+          <tr>
+            <td>{{ appt.name }}</td>
+            <td>{{ appt.clinic }}</td>
+            <td>{{ appt.service }}</td>
+            <td>{{ appt.date }}</td>
+            <td>
+              <span class="status" [class.pending]="appt.status === 'Pending'"
+                    [class.confirmed]="appt.status === 'Confirmed'">
+                {{ appt.status }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+@if (activeTab === 'announcements') {
+  <div class="tab-content">
+    <h2>Health Announcements</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (ann of announcements; track ann.id) {
+          <tr>
+            <td>{{ ann.title }}</td>
+            <td>{{ ann.date }}</td>
+            <td>
+              <span class="status" [class.confirmed]="ann.status === 'Active'"
+                    [class.pending]="ann.status === 'Completed'">
+                {{ ann.status }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

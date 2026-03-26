@@ -1,0 +1,40 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>AgapayMD</h1>
+      <p>BHW Admin Portal</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" formControlName="username" placeholder="Enter username" />
+        @if (submitted && f['username'].errors) {
+          <span class="error">Username is required.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" formControlName="password" placeholder="Enter password" />
+        @if (submitted && f['password'].errors) {
+          <span class="error">Password is required.</span>
+        }
+      </div>
+
+      @if (loginError) {
+        <div class="login-error">
+          Invalid username or password. Please try again.
+        </div>
+      }
+
+      <button type="submit" class="login-btn">Login as BHW Admin</button>
+    </form>
+
+    <div class="demo-hint">
+      <p>Demo credentials:</p>
+      <p>Username: <strong>agapay_admin</strong></p>
+      <p>Password: <strong>agapay2026</strong></p>
+    </div>
+  </div>
+</div>

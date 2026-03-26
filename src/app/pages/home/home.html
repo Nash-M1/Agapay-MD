@@ -1,0 +1,30 @@
+<div class="hero">
+  <div class="hero-content">
+    <h1>AgapayMD</h1>
+    <p class="tagline">Your community's health, always within reach.</p>
+    <p class="subtitle">
+      Serving barangay residents and health workers across Pampanga, Philippines.
+    </p>
+    <a routerLink="/clinics" class="btn-primary">Find a Clinic</a>
+    <a routerLink="/symptoms" class="btn-secondary">Check Symptoms</a>
+  </div>
+</div>
+
+<div class="features-section">
+  <h2>What can AgapayMD do for you?</h2>
+  <div class="features-grid">
+    @for (feature of features; track feature.title) {
+      <div class="feature-card">
+        <div class="feature-icon">{{ feature.icon }}</div>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+        <a [routerLink]="feature.link" class="card-link">Go to {{ feature.title }} →</a>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="footer-banner">
+  <p>AgapayMD is a community project built for barangay residents of Pampanga.</p>
+  <p>Not a substitute for professional medical advice.</p>
+</div>
